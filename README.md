@@ -63,6 +63,21 @@ npm run db:seed
 npm run dev
 ```
 
+## Vercel Deployment
+
+Prisma documents that Vercel caches dependencies, which can leave Prisma Client stale unless it is generated during install/build. This project includes both:
+
+```bash
+postinstall: prisma generate
+vercel-build: prisma generate && prisma migrate deploy && next build
+```
+
+For Vercel, set the build command to:
+
+```bash
+npm run vercel-build
+```
+
 ## Demo Credentials
 
 - Student: `student@autogradex.local` / `DemoPass123`
